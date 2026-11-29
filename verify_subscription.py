@@ -135,9 +135,7 @@ def main():
 
     files_to_check = [
 
-        os.path.join(base_dir, 'sub', 'sub_all_clash.txt'),
-
-        os.path.join(base_dir, 'sub', 'sub_all_loon.txt')
+        os.path.join(base_dir, 'sub', 'sub_all_clash.txt')
 
     ]
 
@@ -167,7 +165,7 @@ def main():
 
     if all_passed:
 
-        print(f"\n🎉 所有文件验证通过！可以直接导入Clash/Loon使用。")
+        print(f"\n🎉 文件验证通过！可以直接作为订阅导入使用。")
 
     else:
 

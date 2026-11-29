@@ -791,7 +791,6 @@ class SubscriptionCollector:
         url_file = abs_yaml_file.replace('.yaml','_sub_store.txt')
         with open(url_file, 'w', encoding='utf-8') as f:
             f.write(write_str)
-        self.write_url_config(url_file, play_url_list, 'loon')
         self.write_url_config(url_file, sub_url_list, 'clash')
     def write_merge_files(self, yaml_file):
         """生成合并后的文件"""
@@ -825,8 +824,7 @@ class SubscriptionCollector:
     def verify_subscription_outputs(self):
         """验证生成的订阅文件格式（Base64 与协议）"""
         files_to_check = [
-            os.path.join(self.base_dir, 'sub', 'sub_all_clash.txt'),
-            os.path.join(self.base_dir, 'sub', 'sub_all_loon.txt')
+            os.path.join(self.base_dir, 'sub', 'sub_all_clash.txt')
         ]
         results = {}
         for filepath in files_to_check:
@@ -835,7 +833,7 @@ class SubscriptionCollector:
         failed = [os.path.basename(path) for path, ok in results.items() if not ok]
         if failed:
             raise RuntimeError(f'订阅文件验证失败: {", ".join(failed)}')
-        logger.info('订阅文件验证通过: sub_all_clash.txt, sub_all_loon.txt')
+        logger.info('订阅文件验证通过: sub_all_clash.txt')
     def _format_verify_summary(self, results):
         lines = [
             "## Subscription Verify",

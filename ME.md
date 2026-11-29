@@ -2,7 +2,7 @@
 
 🚀 **基于 GitHub Actions 的自动化抓取、去重与节点质量监测系统**
 
-SmartSub 旨在为您提供最纯净、稳定的代理体验。它能自动遍历 Telegram 频道、GitHub 仓库及各类网页，智能捕获并聚合订阅链接。内置先进的**节点质量过滤器**，自动剔除高风险 IP、高延迟节点及重复内容，实时生成适配 **Clash**、**Loon**、**Quantumult X** 及 **Sub-Store** 的标准化订阅文件。
+SmartSub 旨在为您提供最纯净、稳定的代理体验。它能自动遍历 Telegram 频道、GitHub 仓库及各类网页，智能捕获并聚合订阅链接。内置先进的**节点质量过滤器**，自动剔除高风险 IP、高延迟节点及重复内容，实时生成适配 **Clash 内核**、**Base64 通用订阅** 及 **Sub-Store** 的聚合文件；Loon、Quantumult X、v2rayN 等客户端可直接导入 Base64 聚合订阅。
 
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-自动化部署-green)](https://github.com/features/actions)
 [![Python](https://img.shields.io/badge/Python-3.x-blue)](https://www.python.org/)
@@ -291,10 +291,9 @@ subconverter_backends:
 | 文件 | 说明 |
 |------|------|
 | `sub_all.yaml` | 所有有效订阅的聚合文件（总库） |
-| `sub_all_clash.txt` | **Clash订阅文件（Base64编码，可直接导入）** ✅ |
-| `sub_all_loon.txt` | **Loon订阅文件（Base64编码，可直接导入）** ✅ |
+| `sub_all_clash.txt` | **聚合订阅文件（Base64 编码，可直接导入）** ✅ 通用订阅：Clash 内核 / Loon / Quantumult X / v2rayN 均可读取 |
 | `sub_all_sub_store.txt` | Sub-Store 专用格式（区分机场与开心玩耍） |
-| `YYYY/MM/D-DD.yaml` | 按日期归档的每日抓取结果 |
+| `runtime/today.yaml` | 当日抓取的临时中转文件（运行结束即弃，不提交仓库） |
 | `sub/high_quality_nodes.txt` | ⭐ **高质量筛选节点**（经过连通性、延迟、IP风险检测） |
 | `runtime/quality_report.json` | 节点质量分析报告（包含统计数据） |
 
@@ -379,6 +378,11 @@ python scripts/clean_sources.py
 ---
 
 ## 📝 更新日志
+
+### v2.1 (2026-11)
+- ✅ 移除 `sub_all_loon.txt`：与 `sub_all_clash.txt` 字节完全相同，只保留一份聚合订阅
+- ✅ 取消按日期归档（`sub/YYYY/MM/DD-HH.yaml`）：当日抓取改写 `runtime/today.yaml` 临时中转，不入库
+- ✅ 同步精简订阅文件校验与日志输出
 
 ### v2.0 (2026-01)
 - ✅ 修复 GitHub Actions 推送冲突问题
