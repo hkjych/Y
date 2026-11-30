@@ -60,7 +60,7 @@ export HTTPS_PROXY="http://127.0.0.1:7890"
 ## 节点筛选结果为 0
 
 常见原因：
-1) `collected_nodes.txt` 或 `sub/sub_all_url_check.txt` 为空  
+1) `sub/collected_nodes.txt` 或 `sub/sub_all_url_check.txt` 为空  
 2) `quality_filter.max_latency` 太低  
 3) CN 测试代理失败且 `cn_test_proxy.required=true`
 

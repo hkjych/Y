@@ -61,7 +61,7 @@ class NodeQualityFilter:
 
         # 支持两个输入源
 
-        self.input_file_collected = os.path.join(self.base_dir, 'collected_nodes.txt')  # 裸节点源
+        self.input_file_collected = os.path.join(self.base_dir, 'sub', 'collected_nodes.txt')  # 裸节点源（统一放在 sub/）
 
         self.input_file_all = os.path.join(self.base_dir, 'sub', 'sub_all_url_check.txt')  # 完整URL源
 

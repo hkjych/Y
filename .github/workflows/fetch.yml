@@ -80,11 +80,11 @@ jobs:
     - name: Select dynamic probe head (optional)
       if: success() || failure()
       run: |
-        if [ -s "collected_nodes.txt" ]; then
+        if [ -s "sub/collected_nodes.txt" ]; then
           echo "🛰️ Selecting dynamic probe head..."
           python ./node_quality_filter.py --probe-only || echo "⚠️ probe-only 执行失败"
         else
-          echo "⚠️ collected_nodes.txt 不存在或为空，跳过动态探测头"
+          echo "⚠️ sub/collected_nodes.txt 不存在或为空，跳过动态探测头"
         fi
 
     - name: Bootstrap sing-box proxy (optional)
@@ -189,7 +189,7 @@ jobs:
         GIST_ID: ${{ secrets.GIST_ID }}
       run: |
         # 检查是否有节点可以筛选
-        if [ -f "sub/sub_all_url_check.txt" ] || [ -f "collected_nodes.txt" ]; then
+        if [ -f "sub/sub_all_url_check.txt" ] || [ -f "sub/collected_nodes.txt" ]; then
           echo "✅ 发现节点文件，开始筛选..."
           python ./node_quality_filter.py || echo "⚠️ 节点筛选遇到错误"
 
@@ -211,7 +211,7 @@ jobs:
 
         # 添加文件（分别处理，避免一个失败影响全部）
         git add ./sub || true
-        git add ./collected_nodes.txt || true
+        git add ./sub/collected_nodes.txt || true
         git add -f ./failed_subscriptions.log || true
         git add ./blacklist.txt || true
 
@@ -223,7 +223,7 @@ jobs:
 
           # 捕获任何在 commit 后生成的文件变更
           git add ./sub || true
-          git add ./collected_nodes.txt || true
+          git add ./sub/collected_nodes.txt || true
           git add -f ./failed_subscriptions.log || true
           git add ./blacklist.txt || true
 

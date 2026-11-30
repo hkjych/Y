@@ -25,7 +25,9 @@ class SubscriptionCollector:
         os.chdir(self.base_dir)
         self.config_path = os.path.join(self.base_dir, 'config.yaml')
         self.blacklist_path = os.path.join(self.base_dir, 'blacklist.txt')
-        self.collected_nodes_path = os.path.join(self.base_dir, 'collected_nodes.txt')
+        self.sub_dir = os.path.join(self.base_dir, 'sub')
+        # collected_nodes.txt 统一存放在 sub/ 子目录
+        self.collected_nodes_path = os.path.join(self.sub_dir, 'collected_nodes.txt')
         self.failed_log_path = os.path.join(self.base_dir, 'failed_subscriptions.log')
         # 2. 初始化数据容器
         self.new_sub_list = []
@@ -580,6 +582,8 @@ class SubscriptionCollector:
             except Exception as e:
                 logger.warning(f'读取已采集节点失败: {e}')
         all_nodes = old_nodes | self.collected_nodes_set
+        # 确保 sub/ 目录存在（collected_nodes.txt 输出位置）
+        os.makedirs(self.sub_dir, exist_ok=True)
         # 严格过滤无效节点 (必须包含 :// 且长度 > 15)
         all_nodes = {node for node in all_nodes if '://' in node and len(node) > 15}
         # 限制文件大小

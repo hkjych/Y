@@ -98,7 +98,7 @@ python main.py
 
 ```mermaid
 graph TD
-  A[main.py 抓取订阅/节点] --> B{生成 collected_nodes.txt}
+  A[main.py 抓取订阅/节点] --> B{生成 sub/collected_nodes.txt}
   B --> C[node_quality_filter.py --probe-only]
   C --> D[生成 runtime/probe_head.json]
   D --> E[启动 sing-box 本地代理]
@@ -284,12 +284,12 @@ subconverter_backends:
 |------|------|
 | `sub_merge.txt` | **推荐** 通用聚合订阅（明文），包含所有链接和节点 |
 | `sub_merge_base64.txt` | **推荐** 通用聚合订阅（Base64），可直接作为订阅链接使用 |
-| `collected_nodes.txt` | 抓取到的所有直连/裸节点（实时更新，限制 10k 条） |
 | `failed_subscriptions.log` | 失效订阅记录（可审查/恢复） |
 
 ### `sub/` 目录文件
 | 文件 | 说明 |
 |------|------|
+| `collected_nodes.txt` | 抓取到的所有直连/裸节点（实时更新，限制 10k 条） |
 | `sub_all.yaml` | 所有有效订阅的聚合文件（总库） |
 | `sub_all_clash.txt` | **聚合订阅文件（Base64 编码，可直接导入）** ✅ 通用订阅：Clash 内核 / Loon / Quantumult X / v2rayN 均可读取 |
 | `sub_all_sub_store.txt` | Sub-Store 专用格式（区分机场与开心玩耍） |
@@ -327,7 +327,7 @@ subconverter_backends:
   - IP纯净度加分：风险值0(+10)
 - **协议名**: 节点协议类型（Vmess, Vless, Trojan, SS, Hysteria2等）
 
-> **注意**: `collected_nodes.txt` 中的节点为原始格式（未重命名），仅 `high_quality_nodes.txt` 采用上述标准化格式。
+> **注意**: `sub/collected_nodes.txt` 中的节点为原始格式（未重命名），仅 `high_quality_nodes.txt` 采用上述标准化格式。
 
 ---
 

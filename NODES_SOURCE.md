@@ -2,7 +2,7 @@
 
 ## 两个节点文件的来源
 
-### 1. collected_nodes.txt (裸节点文件)
+### 1. sub/collected_nodes.txt (裸节点文件)
 **来源**: `main.py` 在抓取网页(Telegram频道、网页等)时，直接提取的**裸节点链接**
 
 **生成位置**: 
@@ -42,7 +42,7 @@ vmess://ew0KICAidiI6I...
 ### 读取优先级
 ```
 1. 优先读取: sub/sub_all_url_check.txt  (完整URL列表)
-2. 备用读取: collected_nodes.txt        (裸节点列表)
+2. 备用读取: sub/collected_nodes.txt    (裸节点列表)
 ```
 
 ### 输出位置
@@ -62,7 +62,7 @@ runtime/quality_report.json    # 质量分析报告
 
 ### 工作流程
 ```
-Telegram频道 + 网页  →  main.py  →  collected_nodes.txt (裸节点)
+Telegram频道 + 网页  →  main.py  →  sub/collected_nodes.txt (裸节点)
                                    →  sub_all_url_check.txt (完整URL)
 
 sub_all_url_check.txt  →  node_quality_filter.py  →  sub/high_quality_nodes.txt
@@ -74,6 +74,6 @@ sub_all_url_check.txt  →  node_quality_filter.py  →  sub/high_quality_nodes.
 
 | 文件 | 生成方式 | 内容 | 推荐用途 |
 |------|---------|------|----------|
-| `collected_nodes.txt` | main.py网页抓取 | 裸节点 | 直接抓取的节点 |
+| `sub/collected_nodes.txt` | main.py网页抓取 | 裸节点 | 直接抓取的节点 |
 | `sub/sub_all_url_check.txt` | main.py完整运行 | 订阅+节点 | 质量筛选输入 ⭐ |
 | `sub/high_quality_nodes.txt` | node_quality_filter.py | 高质量节点 | 最终使用 ⭐⭐ |
