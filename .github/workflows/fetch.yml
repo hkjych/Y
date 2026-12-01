@@ -175,7 +175,7 @@ jobs:
           fi
         fi
 
-    - name: Run Quality Filter & Push to Telegram
+    - name: Run Quality Filter (Telegram 只发第一条通知)
       # 只在有节点文件时才运行筛选
       if: success() || failure()  # 即使main.py失败也尝试筛选
       timeout-minutes: 20  # 单步超时限制（防止IP检测或测试过多导致超时）
@@ -187,6 +187,8 @@ jobs:
         # 如果不存在，尝试使用默认 GITHUB_TOKEN (通常没有 gist 权限，只能用于非 gist 操作)
         GITHUB_TOKEN: ${{ secrets.GIST_TOKEN || secrets.GITHUB_TOKEN }}
         GIST_ID: ${{ secrets.GIST_ID }}
+        # 只保留 main.py 发的第一条通知，后续 Telegram 推送已在脚本内关闭（设为 0 可恢复）
+        TELEGRAM_ONLY_FIRST: '1'
       run: |
         # 检查是否有节点可以筛选
         if [ -f "sub/sub_all_url_check.txt" ] || [ -f "sub/collected_nodes.txt" ]; then
