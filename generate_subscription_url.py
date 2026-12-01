@@ -17,6 +17,10 @@ import requests
 
 from loguru import logger
 
+# 只保留运行开始后的第一条 Telegram 通知（main.py 的汇总消息）。
+# 把 TELEGRAM_ONLY_FIRST 设为 0 可恢复后续推送。
+TELEGRAM_ONLY_FIRST = os.getenv('TELEGRAM_ONLY_FIRST', '1').strip().lower() not in ('0', 'false', 'no', 'off')
+
 class SubscriptionURLGenerator:
 
     def __init__(self):
@@ -331,6 +335,12 @@ class SubscriptionURLGenerator:
 
         has_telegram = bool(self.telegram_bot_token and self.telegram_chat_id)
 
+        if has_telegram and TELEGRAM_ONLY_FIRST:
+
+            has_telegram = False
+
+            logger.info('[skip] only-first: 跳过订阅URL推送（URL 文件照常生成）')
+
         if not has_telegram:
 
             logger.warning('⚠️ 未配置Telegram Bot，将只生成订阅URL文件（降级模式）')
@@ -525,6 +535,12 @@ class SubscriptionURLGenerator:
 
         """发送文本消息到Telegram"""
 
+        if TELEGRAM_ONLY_FIRST:
+
+            logger.info('[skip] only-first: 跳过 Telegram 文本推送')
+
+            return
+
         try:
 
             url = f'https://api.telegram.org/bot{self.telegram_bot_token}/sendMessage'
@@ -558,6 +574,12 @@ class SubscriptionURLGenerator:
     def _send_telegram_file(self, file_path, caption=""):
 
         """发送文件到Telegram"""
+
+        if TELEGRAM_ONLY_FIRST:
+
+            logger.info(f'[skip] only-first: Telegram file skipped: {os.path.basename(file_path)}')
+
+            return
 
         try:
 
