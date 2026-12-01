@@ -244,7 +244,7 @@ subconverter_backends:
 
 配置后会在每次运行完成时收到通知！
 
-在 GitHub Actions 里，中间步骤一律不推送（工作流设 `TELEGRAM_SILENT=1`），整轮跑完、提交推送结束后才由 `scripts/notify_summary.py` 发一条汇总：标题（成功/失败/被取消）＋ 两行指标（来源数取自 `sub/sub_all.yaml` 的订阅链接条数，节点数与文件体积取自 `sub/collected_nodes.txt`）＋ 开始时间（UTC+8）与总耗时，末行「运行详情」本身就是超链接，点开直达本次 Actions run。消息里不出现裸网址，也不显示高质量节点、可用率与订阅链接。
+在 GitHub Actions 里，中间步骤一律不推送（工作流设 `TELEGRAM_SILENT=1`），整轮跑完、提交推送结束后才由 `scripts/notify_summary.py` 发一条汇总：标题「✅ SmartSub 抓取完成」（失败/取消各有对应图标）＋ 三行指标（来源数取自 `sub/sub_all.yaml` 的订阅链接条数；精选数与体积取自 `sub/high_quality_nodes.txt`；抓取数与体积取自 `sub/sub_all_url_check.txt`）＋ 开始时间（UTC+8）与总耗时，末行「运行详情」本身就是超链接，点开直达本次 Actions run。消息里不出现裸网址，也不显示可用率与订阅链接。
 
 ---
 

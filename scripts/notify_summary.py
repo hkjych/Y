@@ -3,20 +3,21 @@
 
 整个 job 跑完后只发一条 Telegram 消息，格式与 scrape 那套保持一致：
 
-    ✅ 抓取任务成功
+    ✅ SmartSub 抓取完成
 
     来源  317 个
-    节点  10000 个 · 2.66 MB
+    精选  150 个 · 0.04 MB
+    抓取  126779 个 · 32.43 MB
 
     🕒 开始：2026-12-01 15:45:12（UTC+8）
     ⏱ 耗时：33 分 42 秒
 
     运行详情                ← 四个字即超链接
 
-来源数取自 sub/sub_all.yaml 的订阅链接条数，节点数与体积取自
-sub/collected_nodes.txt。中间步骤的推送由 TELEGRAM_SILENT=1 关掉，
-见 notification.py / send_to_telegram.py。高质量节点、可用率、订阅链接
-不进入消息；运行详情不显示裸网址。
+来源数取自 sub/sub_all.yaml 的订阅链接条数；精选数与体积取自
+sub/high_quality_nodes.txt；抓取数与体积取自 sub/sub_all_url_check.txt。
+中间步骤的推送由 TELEGRAM_SILENT=1 关掉，见 notification.py /
+send_to_telegram.py。可用率与订阅链接不进入消息；运行详情不显示裸网址。
 
 用法：
     python ./scripts/notify_summary.py            # 正常发送
@@ -35,30 +36,26 @@ import requests
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CST = datetime.timezone(datetime.timedelta(hours=8))
 
-# 汇总消息里的两行指标：(显示名, 相对路径, 计数方式)
-# sources：sub_all.yaml 里的订阅链接条数；nodes：collected_nodes.txt 的节点行数 + 文件体积
-SOURCES_FILE = 'sub/sub_all.yaml'
-NODES_FILE = 'sub/collected_nodes.txt'
+# 汇总消息里的三行指标
+SOURCES_FILE = 'sub/sub_all.yaml'                  # 来源数量
+PICKED_FILE = 'sub/high_quality_nodes.txt'         # 精选数量 + 体积
+FETCHED_FILE = 'sub/sub_all_url_check.txt'         # 抓取数量 + 体积
 
 
-def count_sources(path):
-    """数 sub_all.yaml 里的订阅链接条数；取不到返回 None。"""
+def count_lines(path, scheme_only=False):
+    """数文件里的有效行；scheme_only=True 时只数带 '://' 的订阅链接行。取不到返回 None。"""
     if not os.path.exists(path):
         return None
     try:
+        total = 0
         with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-            return sum(1 for line in f if '://' in line)
-    except Exception:
-        return None
-
-
-def count_nodes(path):
-    """数 collected_nodes.txt 里的非空节点行数；取不到返回 None。"""
-    if not os.path.exists(path):
-        return None
-    try:
-        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-            return sum(1 for line in f if line.strip())
+            for line in f:
+                if not line.strip():
+                    continue
+                if scheme_only and '://' not in line:
+                    continue
+                total += 1
+        return total
     except Exception:
         return None
 
@@ -81,30 +78,30 @@ def human_duration(seconds):
 def metric_rows():
     rows = []
 
-    src_path = os.path.join(BASE, SOURCES_FILE)
-    sources = count_sources(src_path)
-    if sources is None:
-        rows.append('<code>来源</code> 未生成')
-    else:
-        rows.append(f'<code>来源</code> {sources} 个')
+    def add(name, rel, scheme_only, with_size):
+        path = os.path.join(BASE, rel)
+        count = count_lines(path, scheme_only)
+        if count is None:
+            rows.append(f'<code>{name}</code> 未生成')
+            return
+        if with_size:
+            rows.append(f'<code>{name}</code> {count} 个 · {human_size(os.path.getsize(path))}')
+        else:
+            rows.append(f'<code>{name}</code> {count} 个')
 
-    nodes_path = os.path.join(BASE, NODES_FILE)
-    nodes = count_nodes(nodes_path)
-    if nodes is None:
-        rows.append('<code>节点</code> 未生成')
-    else:
-        rows.append(f'<code>节点</code> {nodes} 个 · {human_size(os.path.getsize(nodes_path))}')
-
+    add('来源', SOURCES_FILE, True, False)
+    add('精选', PICKED_FILE, False, True)
+    add('抓取', FETCHED_FILE, False, True)
     return rows
 
 
 def build_message():
     status = os.getenv('JOB_STATUS', 'unknown').strip().lower()
     icon, title = {
-        'success': ('✅', '抓取任务成功'),
-        'failure': ('❌', '抓取任务失败'),
-        'cancelled': ('⚠️', '抓取任务被取消'),
-    }.get(status, ('ℹ️', '抓取任务结束'))
+        'success': ('✅', 'SmartSub 抓取完成'),
+        'failure': ('❌', 'SmartSub 抓取失败'),
+        'cancelled': ('⚠️', 'SmartSub 抓取被取消'),
+    }.get(status, ('ℹ️', 'SmartSub 抓取结束'))
 
     lines = [f'{icon} <b>{title}</b>', '']
     lines += metric_rows()
