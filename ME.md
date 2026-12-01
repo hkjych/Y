@@ -244,6 +244,8 @@ subconverter_backends:
 
 配置后会在每次运行完成时收到通知！
 
+在 GitHub Actions 里，中间步骤一律不推送（工作流设 `TELEGRAM_SILENT=1`），整轮跑完、提交推送结束后才由 `scripts/notify_summary.py` 发一条汇总，内容包括总耗时、订阅源数量、高质量节点数与订阅链接。
+
 ---
 
 ## 📊 运行效果示例
@@ -348,8 +350,8 @@ subconverter_backends:
    - 生成并启动 sing-box 本地代理（用于真实链路检测）
    - 筛选高质量节点 (`node_quality_filter.py`)
    - 生成订阅 URL (`generate_subscription_url.py`)
-   - 推送到 Telegram（如已配置）
    - 提交更新到仓库
+   - 收尾统一推送一条 Telegram 汇总（含整轮总耗时），中间步骤不推送
 
 ### ✅ 发布前检查
 

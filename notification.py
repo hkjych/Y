@@ -96,6 +96,12 @@ def send_telegram(message):
 
     """
 
+    if os.getenv('TELEGRAM_SILENT', '0').strip().lower() in ('1', 'true', 'yes', 'on'):
+
+        logger.info('🔇 TELEGRAM_SILENT 已开启，跳过 Telegram 推送')
+
+        return False
+
     bot_token = os.getenv('TELEGRAM_BOT_TOKEN')
 
     chat_id = os.getenv('TELEGRAM_CHAT_ID')

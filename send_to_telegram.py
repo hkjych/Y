@@ -21,6 +21,9 @@ from loguru import logger
 # 把 TELEGRAM_ONLY_FIRST 设为 0 可恢复后续推送。
 TELEGRAM_ONLY_FIRST = os.getenv('TELEGRAM_ONLY_FIRST', '1').strip().lower() not in ('0', 'false', 'no', 'off')
 
+# TELEGRAM_SILENT=1 时跳过所有 Telegram 推送，由 workflow 收尾统一发送一条汇总。
+TELEGRAM_SILENT = os.getenv('TELEGRAM_SILENT', '0').strip().lower() in ('1', 'true', 'yes', 'on')
+
 def send_file_to_telegram(file_path, caption=""):
 
     """
@@ -35,7 +38,7 @@ def send_file_to_telegram(file_path, caption=""):
 
     """
 
-    if TELEGRAM_ONLY_FIRST:
+    if TELEGRAM_ONLY_FIRST or TELEGRAM_SILENT:
 
         logger.info(f'[skip] only-first: Telegram file skipped: {os.path.basename(file_path)}')
 
@@ -147,7 +150,7 @@ def send_subscription_to_telegram(nodes_file, report_file=None):
 
     """
 
-    if TELEGRAM_ONLY_FIRST:
+    if TELEGRAM_ONLY_FIRST or TELEGRAM_SILENT:
 
         logger.info('[skip] only-first: 跳过 Telegram 订阅推送（节点文件照常生成）')
 

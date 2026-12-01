@@ -24,7 +24,14 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 30  # 防止执行时间过长（30分钟超时）
+    env:
+      # 中间步骤一律不推送 Telegram，由收尾的汇总步骤统一发一条
+      TELEGRAM_SILENT: '1'
     steps:
+
+    - name: 记录开始时间
+      # 用来算整轮耗时：收尾通知会读取 JOB_START_EPOCH
+      run: echo "JOB_START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
 
     - name: 迁出代码
       uses: actions/checkout@v5
@@ -284,3 +291,13 @@ jobs:
 
         echo "❌ 连续 5 轮仍未推送成功"
         exit 1
+
+    - name: 汇总通知（Telegram）
+      # 整轮跑完（含提交推送）才发一条，耗时按整个 job 计算
+      if: always()
+      env:
+        TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        JOB_STATUS: ${{ job.status }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: python ./scripts/notify_summary.py

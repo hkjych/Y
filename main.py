@@ -921,6 +921,12 @@ class SubscriptionCollector:
                     'failed_count': len(self.failed_sub_list),
                     'runtime': runtime_str
                 }
+                try:
+                    os.makedirs(os.path.join(self.base_dir, 'runtime'), exist_ok=True)
+                    with open(os.path.join(self.base_dir, 'runtime', 'stats.json'), 'w', encoding='utf-8') as sf:
+                        json.dump(stats_data, sf, ensure_ascii=False, indent=2)
+                except Exception as se:
+                    logger.warning(f'写入运行时统计失败: {se}')
                 message = format_notification_message(stats_data)
                 send_notification(message, "SmartSub 运行成功")
             except Exception as e:
