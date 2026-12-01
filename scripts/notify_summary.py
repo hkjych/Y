@@ -75,17 +75,19 @@ def latest_failed_count():
 
 
 def gist_subscription_url():
-    path = os.path.join(BASE, 'sub', 'high_quality_nodes_urls.txt')
-    if not os.path.exists(path):
-        return ''
-    try:
-        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-            for line in f:
-                line = line.strip()
-                if line.startswith('订阅URL:'):
-                    return line.split(':', 1)[1].strip()
-    except Exception:
-        return ''
+    # 本轮生成的清单在 runtime/（不入库）；sub/ 下那份是历史残留，只作兜底
+    for rel in ('runtime/high_quality_nodes_urls.txt', 'sub/high_quality_nodes_urls.txt'):
+        path = os.path.join(BASE, rel)
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, 'r', encoding='utf-8', errors='ignore') as f:
+                for line in f:
+                    line = line.strip()
+                    if line.startswith('订阅URL:'):
+                        return line.split(':', 1)[1].strip()
+        except Exception:
+            continue
     return ''
 
 
