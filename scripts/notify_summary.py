@@ -102,9 +102,10 @@ def build_message():
         )
 
     # 高质量节点数、可用率、订阅链接不再进入汇总消息
+    # 运行详情整行文字本身即超链接，点开直达 Actions run，消息里不出现裸网址
     run_url = os.getenv('RUN_URL', '').strip()
     if run_url:
-        lines.extend(['', f'运行详情：<a href="{html.escape(run_url, quote=True)}">点击查看</a>'])
+        lines.extend(['', f'<a href="{html.escape(run_url, quote=True)}">运行详情</a>'])
 
     return '\n'.join(lines)
 
