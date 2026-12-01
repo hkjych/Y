@@ -334,14 +334,6 @@ def format_notification_message(stats_data):
 
             'airport_count': 机场订阅数,
 
-            'total_checked': 检查总数,
-
-            'duplicate_count': 重复数,
-
-            'low_quality_count': 低质量数,
-
-            'failed_count': 失效数,
-
             'runtime': 运行时长
 
         }
@@ -349,20 +341,6 @@ def format_notification_message(stats_data):
     """
 
     valid = stats_data.get('valid_count', 0)
-
-    failed = stats_data.get('failed_count', 0)
-
-    total = stats_data.get('total_checked', 0)
-
-    # 计算质量提升
-
-    filtered = (stats_data.get('duplicate_count', 0) + 
-
-                stats_data.get('low_quality_count', 0) + 
-
-                failed)
-
-    quality_improvement = (filtered / (total + filtered) * 100) if (total + filtered) > 0 else 0
 
     message = f"""🎉 *SmartSub 运行完成*
 
@@ -373,18 +351,6 @@ def format_notification_message(stats_data):
   • V2Ray: {stats_data.get('v2ray_count', 0)}
 
   • 机场: {stats_data.get('airport_count', 0)}
-
-🔍 *质量控制*:
-
-  • 检查总数: {total}
-
-  • 重复过滤: {stats_data.get('duplicate_count', 0)}
-
-  • 低质过滤: {stats_data.get('low_quality_count', 0)}
-
-❌ *失效订阅*: {failed} 个
-
-💡 *质量提升*: {quality_improvement:.1f}%
 
 ⏰ *运行时间*: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 
