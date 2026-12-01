@@ -222,8 +222,8 @@ jobs:
         add_outputs() {
           git add ./sub || true
           git add ./sub/collected_nodes.txt || true
-          git add -f ./failed_subscriptions.log || true
-          git add ./blacklist.txt || true
+          git add -f ./sub/failed_subscriptions.log || true
+          git add ./sub/blacklist.txt || true
         }
 
         add_outputs

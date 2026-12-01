@@ -24,11 +24,11 @@ class SubscriptionCollector:
         # 切换工作目录到脚本所在目录，确保 pre_check 等外部模块能正确创建目录
         os.chdir(self.base_dir)
         self.config_path = os.path.join(self.base_dir, 'config.yaml')
-        self.blacklist_path = os.path.join(self.base_dir, 'blacklist.txt')
+        self.blacklist_path = os.path.join(self.base_dir, 'sub', 'blacklist.txt')
         self.sub_dir = os.path.join(self.base_dir, 'sub')
         # collected_nodes.txt 统一存放在 sub/ 子目录
         self.collected_nodes_path = os.path.join(self.sub_dir, 'collected_nodes.txt')
-        self.failed_log_path = os.path.join(self.base_dir, 'failed_subscriptions.log')
+        self.failed_log_path = os.path.join(self.base_dir, 'sub', 'failed_subscriptions.log')
         # 2. 初始化数据容器
         self.new_sub_list = []
         self.new_clash_list = []

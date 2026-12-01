@@ -284,12 +284,13 @@ subconverter_backends:
 |------|------|
 | `sub_merge.txt` | **推荐** 通用聚合订阅（明文），包含所有链接和节点 |
 | `sub_merge_base64.txt` | **推荐** 通用聚合订阅（Base64），可直接作为订阅链接使用 |
-| `failed_subscriptions.log` | 失效订阅记录（可审查/恢复） |
 
 ### `sub/` 目录文件
 | 文件 | 说明 |
 |------|------|
 | `collected_nodes.txt` | 抓取到的所有直连/裸节点（实时更新，限制 10k 条） |
+| `blacklist.txt` | 失效链接黑名单（自动累积，超过 5 万条自动截断，入库便于恢复） |
+| `failed_subscriptions.log` | 失效订阅记录（可审查/恢复） |
 | `sub_all.yaml` | 所有有效订阅的聚合文件（总库） |
 | `sub_all_clash.txt` | **聚合订阅文件（Base64 编码，可直接导入）** ✅ 通用订阅：Clash 内核 / Loon / Quantumult X / v2rayN 均可读取 |
 | `sub_all_sub_store.txt` | Sub-Store 专用格式（区分机场与开心玩耍） |

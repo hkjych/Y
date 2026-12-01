@@ -15,9 +15,12 @@ __pycache__/
 
 # Logs
 *.log
+# 例外：sub/ 下的失效订阅记录需要入库
+!sub/failed_subscriptions.log
 
 # Temporary
 *.bak
+*.old
 *.tmp
 temp_repo*/
 runtime/
