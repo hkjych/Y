@@ -4,12 +4,16 @@
 整个 job 跑完后只发一条 Telegram 消息，附上从开始步骤到现在的总耗时。
 中间步骤的推送由 TELEGRAM_SILENT=1 关掉，见 notification.py / send_to_telegram.py。
 
+消息只保留状态、耗时、订阅源与检查订阅的统计；高质量节点数、可用率、
+订阅链接一律不显示。运行详情改为 HTML 超链接（点击即可打开，不显示网址）。
+
 用法：
     python ./scripts/notify_summary.py            # 正常发送
     python ./scripts/notify_summary.py --dry-run  # 只打印消息，不发送
 """
 
 import datetime
+import html
 import json
 import os
 import re
@@ -30,21 +34,6 @@ def read_json(rel):
             return json.load(f)
     except Exception:
         return None
-
-
-def count_lines(rel):
-    path = os.path.join(BASE, rel)
-    if not os.path.exists(path):
-        return 0
-    total = 0
-    try:
-        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-            for line in f:
-                if line.strip():
-                    total += 1
-    except Exception:
-        return 0
-    return total
 
 
 def human_duration(seconds):
@@ -72,23 +61,6 @@ def latest_failed_count():
     except Exception:
         return 0
     return found
-
-
-def gist_subscription_url():
-    # 本轮生成的清单在 runtime/（不入库）；sub/ 下那份是历史残留，只作兜底
-    for rel in ('runtime/high_quality_nodes_urls.txt', 'sub/high_quality_nodes_urls.txt'):
-        path = os.path.join(BASE, rel)
-        if not os.path.exists(path):
-            continue
-        try:
-            with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-                for line in f:
-                    line = line.strip()
-                    if line.startswith('订阅URL:'):
-                        return line.split(':', 1)[1].strip()
-        except Exception:
-            continue
-    return ''
 
 
 def build_message():
@@ -129,20 +101,10 @@ def build_message():
             f"检查订阅：{summary.get('total_input', 0)} · 解析成功 {summary.get('parsed_success', 0)}"
         )
 
-    nodes = count_lines('sub/high_quality_nodes.txt')
-    lines.append(f'高质量节点：{nodes} 个')
-
-    rate = summary.get('availability_rate')
-    if rate:
-        lines.append(f'可用率：{rate}')
-
-    url = gist_subscription_url()
-    if url:
-        lines.extend(['', '订阅链接', url])
-
+    # 高质量节点数、可用率、订阅链接不再进入汇总消息
     run_url = os.getenv('RUN_URL', '').strip()
     if run_url:
-        lines.extend(['', '运行详情', run_url])
+        lines.extend(['', f'运行详情：<a href="{html.escape(run_url, quote=True)}">点击查看</a>'])
 
     return '\n'.join(lines)
 
@@ -155,7 +117,12 @@ def send_message(text):
         return True
 
     api = f'https://api.telegram.org/bot{token}/sendMessage'
-    payload = {'chat_id': chat_id, 'text': text, 'disable_web_page_preview': True}
+    payload = {
+        'chat_id': chat_id,
+        'text': text,
+        'parse_mode': 'HTML',
+        'disable_web_page_preview': True,
+    }
 
     for attempt in range(1, 4):
         try:
