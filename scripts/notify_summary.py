@@ -6,7 +6,6 @@
     ✅ SmartSub 抓取完成
 
     来源  317 个
-    精选  150 个 · 0.04 MB
     抓取  126779 个 · 32.43 MB
 
     🕒 开始：2026-12-01 15:45:12（UTC+8）
@@ -14,10 +13,10 @@
 
     运行详情                ← 四个字即超链接
 
-来源数取自 sub/sub_all.yaml 的订阅链接条数；精选数与体积取自
-sub/high_quality_nodes.txt；抓取数与体积取自 sub/sub_all_url_check.txt。
-中间步骤的推送由 TELEGRAM_SILENT=1 关掉，见 notification.py /
-send_to_telegram.py。可用率与订阅链接不进入消息；运行详情不显示裸网址。
+来源数取自 sub/sub_all.yaml 的订阅链接条数；抓取数与体积取自
+sub/sub_all_url_check.txt。中间步骤的推送由 TELEGRAM_SILENT=1 关掉，
+见 notification.py / send_to_telegram.py。精选、可用率与订阅链接不进入
+消息；运行详情不显示裸网址。
 
 用法：
     python ./scripts/notify_summary.py            # 正常发送
@@ -36,9 +35,8 @@ import requests
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CST = datetime.timezone(datetime.timedelta(hours=8))
 
-# 汇总消息里的三行指标
+# 汇总消息里的两行指标
 SOURCES_FILE = 'sub/sub_all.yaml'                  # 来源数量
-PICKED_FILE = 'sub/high_quality_nodes.txt'         # 精选数量 + 体积
 FETCHED_FILE = 'sub/sub_all_url_check.txt'         # 抓取数量 + 体积
 
 
@@ -90,7 +88,6 @@ def metric_rows():
             rows.append(f'<code>{name}</code> {count} 个')
 
     add('来源', SOURCES_FILE, True, False)
-    add('精选', PICKED_FILE, False, True)
     add('抓取', FETCHED_FILE, False, True)
     return rows
 
