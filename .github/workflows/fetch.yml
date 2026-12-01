@@ -15,6 +15,11 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: fetch-subscriptions-${{ github.ref }}
+  cancel-in-progress: false
+  # 抓取任务改同一批数据文件，并发必然冲突：排队串行执行
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -206,43 +211,76 @@ jobs:
           echo "⚠️ 未发现节点文件，跳过筛选"
         fi
 
-    - name: Commit
+    - name: 提交并推送
+      env:
+        GIT_EDITOR: "true"
       run: |
-        git config --global user.name "GitHub Actions"
-        git config --global user.email "actions@github.com"
+        git config user.name "GitHub Actions"
+        git config user.email "actions@github.com"
 
-        # 添加文件（分别处理，避免一个失败影响全部）
-        git add ./sub || true
-        git add ./sub/collected_nodes.txt || true
-        git add -f ./failed_subscriptions.log || true
-        git add ./blacklist.txt || true
-
-        # 检查是否有变更
-        if git diff --staged --quiet; then
-          echo "📝 没有文件变更，跳过提交"
-        else
-          git commit -m "🍀 爬取订阅源 $(date '+%Y-%m-%d %H:%M:%S')"
-
-          # 捕获任何在 commit 后生成的文件变更
+        # 逐项添加，避免某一个失败影响全部
+        add_outputs() {
           git add ./sub || true
           git add ./sub/collected_nodes.txt || true
           git add -f ./failed_subscriptions.log || true
           git add ./blacklist.txt || true
+        }
 
-          # 如果有新的变更，追加到提交
-          if ! git diff --staged --quiet; then
-            git commit --amend --no-edit
-          fi
+        add_outputs
 
-          # Pull latest changes to avoid conflict (使用 autostash 自动处理未暂存的变更)
-          git pull --rebase --autostash origin main
+        # 检查是否有变更
+        if git diff --staged --quiet; then
+          echo "📝 没有文件变更，跳过提交"
+          exit 0
         fi
 
-    - name: 推送更改
-      # 只在有提交时才推送
-      if: success()
-      uses:  ad-m/github-push-action@master
-      with:
-         github_token: ${{ secrets.GITHUB_TOKEN }}
-         branch: main
+        git commit -m "🍀 爬取订阅源 $(date '+%Y-%m-%d %H:%M:%S')"
 
+        # 捕获任何在 commit 后生成的文件变更
+        add_outputs
+        if ! git diff --staged --quiet; then
+          git commit --amend --no-edit
+        fi
+
+        # 订阅文件每轮都是全量重新生成，历史内容没有合并价值。
+        # rebase 语境下 "theirs" 指的就是本地这次提交，所以冲突一律用 -X theirs 取本轮版本。
+        resolve_conflicts() {
+          for _ in 1 2 3 4 5; do
+            if [ ! -d .git/rebase-merge ] && [ ! -d .git/rebase-apply ]; then
+              return 0
+            fi
+            git diff --name-only --diff-filter=U -z | while IFS= read -r -d '' f; do
+              echo "  冲突文件取本轮版本: $f"
+              git checkout --theirs -- "$f" 2>/dev/null || true
+              git add -- "$f" 2>/dev/null || true
+            done
+            git rebase --continue || true
+          done
+        }
+
+        # 并发轮次会抢同一条 main，冲突与推送被拒都在这里重试
+        for attempt in 1 2 3 4 5; do
+          echo "🔄 第 $attempt 轮：同步远端并推送"
+
+          if ! git pull --rebase --autostash -X theirs origin main; then
+            echo "⚠️ rebase 出现冲突，逐文件取本轮版本"
+            resolve_conflicts
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              echo "⚠️ 冲突未能在本轮解决，中止 rebase 后重试"
+              git rebase --abort || true
+              sleep 15
+              continue
+            fi
+          fi
+
+          if git push origin "HEAD:main"; then
+            echo "✅ 推送成功"
+            exit 0
+          fi
+
+          echo "⚠️ 推送被拒绝（远端又有新提交），稍后重试"
+          sleep 15
+        done
+
+        echo "❌ 连续 5 轮仍未推送成功"
+        exit 1
