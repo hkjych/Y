@@ -1,20 +1,30 @@
 # -*- coding: utf-8 -*-
 """抓取任务收尾汇总通知。
 
-整个 job 跑完后只发一条 Telegram 消息，附上从开始步骤到现在的总耗时。
-中间步骤的推送由 TELEGRAM_SILENT=1 关掉，见 notification.py / send_to_telegram.py。
+整个 job 跑完后只发一条 Telegram 消息，格式与 scrape 那套保持一致：
 
-消息只保留状态、耗时、订阅源与检查订阅的统计；高质量节点数、可用率、
-订阅链接一律不显示。运行详情改为 HTML 超链接（点击即可打开，不显示网址）。
+    ✅ 抓取任务成功
+
+    sub_all_clash  10000 个 · 3.55 MB
+    sub_all        317 个 · 0.02 MB
+    sub_store       28 个 · 0.00 MB
+
+    🕒 开始：2026-12-01 15:45:12（UTC+8）
+    ⏱ 耗时：33 分 42 秒
+
+    运行详情                ← 四个字即超链接
+
+中间步骤的推送由 TELEGRAM_SILENT=1 关掉，见 notification.py / send_to_telegram.py。
+高质量节点、可用率、订阅链接不进入消息；运行详情不显示裸网址。
 
 用法：
     python ./scripts/notify_summary.py            # 正常发送
     python ./scripts/notify_summary.py --dry-run  # 只打印消息，不发送
 """
 
+import base64
 import datetime
 import html
-import json
 import os
 import re
 import sys
@@ -23,17 +33,33 @@ import time
 import requests
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CST = datetime.timezone(datetime.timedelta(hours=8))
+
+# (显示名, 相对路径, 是否 Base64 编码)
+PRODUCTS = (
+    ('sub_all_clash', 'sub/sub_all_clash.txt', True),
+    ('sub_all', 'sub/sub_all.yaml', False),
+    ('sub_store', 'sub/sub_all_sub_store.txt', False),
+)
 
 
-def read_json(rel):
-    path = os.path.join(BASE, rel)
+def count_links(path, is_base64):
+    """数订阅产物里的条目数；Base64 文件先解码。取不到返回 None。"""
     if not os.path.exists(path):
         return None
     try:
-        with open(path, 'r', encoding='utf-8') as f:
-            return json.load(f)
+        with open(path, 'rb') as f:
+            raw = f.read()
+        if is_base64:
+            raw = base64.b64decode(raw)
+        text = raw.decode('utf-8', 'ignore')
     except Exception:
         return None
+    return sum(1 for line in text.splitlines() if re.search(r'://', line))
+
+
+def human_size(num_bytes):
+    return f'{num_bytes / 1024 / 1024:.2f} MB'
 
 
 def human_duration(seconds):
@@ -41,71 +67,53 @@ def human_duration(seconds):
     hours, rest = divmod(seconds, 3600)
     minutes, secs = divmod(rest, 60)
     if hours:
-        return f'{hours}小时{minutes}分{secs}秒'
+        return f'{hours} 小时 {minutes} 分 {secs} 秒'
     if minutes:
-        return f'{minutes}分{secs}秒'
-    return f'{secs}秒'
+        return f'{minutes} 分 {secs} 秒'
+    return f'{secs} 秒'
 
 
-def latest_failed_count():
-    path = os.path.join(BASE, 'sub', 'failed_subscriptions.log')
-    if not os.path.exists(path):
-        return 0
-    found = 0
-    try:
-        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-            for line in f:
-                match = re.search(r'失效订阅 \((\d+) 个\)', line)
-                if match:
-                    found = int(match.group(1))
-    except Exception:
-        return 0
-    return found
+def product_rows():
+    rows = []
+    for name, rel, is_b64 in PRODUCTS:
+        path = os.path.join(BASE, rel)
+        if not os.path.exists(path):
+            rows.append(f'<code>{name}</code> 未生成')
+            continue
+        count = count_links(path, is_b64)
+        size = human_size(os.path.getsize(path))
+        if count is None:
+            rows.append(f'<code>{name}</code> {size}')
+        else:
+            rows.append(f'<code>{name}</code> {count} 个 · {size}')
+    return rows
 
 
 def build_message():
     status = os.getenv('JOB_STATUS', 'unknown').strip().lower()
-    icon = {'success': '✅', 'failure': '❌', 'cancelled': '⚪'}.get(status, 'ℹ️')
-    title = {'success': '抓取完成', 'failure': '抓取失败', 'cancelled': '抓取被取消'}.get(status, '抓取结束')
+    icon, title = {
+        'success': ('✅', '抓取任务成功'),
+        'failure': ('❌', '抓取任务失败'),
+        'cancelled': ('⚠️', '抓取任务被取消'),
+    }.get(status, ('ℹ️', '抓取任务结束'))
 
-    stats = read_json('runtime/stats.json') or {}
-    report = read_json('sub/quality_report.json') or {}
-    summary = report.get('summary') or {}
+    lines = [f'{icon} <b>{title}</b>', '']
+    lines += product_rows()
 
     start_raw = os.getenv('JOB_START_EPOCH', '').strip()
-    duration = None
-    start_text = ''
     if start_raw.isdigit():
-        duration = int(time.time()) - int(start_raw)
-        start_text = datetime.datetime.fromtimestamp(int(start_raw)).strftime('%m-%d %H:%M')
+        started = datetime.datetime.fromtimestamp(int(start_raw), CST)
+        elapsed = int(time.time()) - int(start_raw)
+        lines += [
+            '',
+            f'🕒 开始：{started:%Y-%m-%d %H:%M:%S}（UTC+8）',
+            f'⏱ 耗时：{human_duration(elapsed)}',
+        ]
 
-    lines = [f'{icon} SmartSub {title}']
-    meta = []
-    if start_text:
-        meta.append(start_text)
-    if duration is not None:
-        meta.append(f'耗时 {human_duration(duration)}')
-    if meta:
-        lines.append(' · '.join(meta))
-    lines.append('')
-
-    if stats:
-        lines.append(f"订阅源：有效 {stats.get('valid_count', 0)} · 失效 {stats.get('failed_count', 0)}")
-    else:
-        failed = latest_failed_count()
-        if failed:
-            lines.append(f'失效订阅：{failed} 个')
-
-    if summary:
-        lines.append(
-            f"检查订阅：{summary.get('total_input', 0)} · 解析成功 {summary.get('parsed_success', 0)}"
-        )
-
-    # 高质量节点数、可用率、订阅链接不再进入汇总消息
-    # 运行详情整行文字本身即超链接，点开直达 Actions run，消息里不出现裸网址
+    # 整行文字即超链接，点开直达 Actions run，消息里不出现裸网址
     run_url = os.getenv('RUN_URL', '').strip()
     if run_url:
-        lines.extend(['', f'<a href="{html.escape(run_url, quote=True)}">运行详情</a>'])
+        lines += ['', f'<a href="{html.escape(run_url, quote=True)}">运行详情</a>']
 
     return '\n'.join(lines)
 
