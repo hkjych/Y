@@ -167,6 +167,9 @@ tgchannel:
   - https://t.me/AlienVPN402
   - https://t.me/V2rayngninja
   - https://t.me/iSegaro
+  # 2026-12-01 合并自 9 个复刻（去重）
+  - https://t.me/clashv8
+  - https://t.me/wzmfjd
 
 # 直连订阅源 (Direct Subscription URLs) - GitHub/Websites
 subscribe:
@@ -185,6 +188,15 @@ subscribe:
   - https://raw.githubusercontent.com/mfuu/v2ray/master/clash.yaml
   - https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml
   - https://raw.githubusercontent.com/SnapdragonLee/SystemProxy/master/dist/clash_config.yaml
+  # 2026-12-01 合并自 9 个复刻（去重）
+  - https://sub.danhu.dpdns.org/paste/26HappyMAF-TG@FProxies/clash
+  - https://sub.danhu.dpdns.org/paste/TG@FProxies260822Y4qC45A/clash
+  - https://www.gitlabip.xyz/Alvin9999/PAC/refs/heads/master/backup/img/1/2/ipp/quick/1/config.yaml
+  - https://openproxylist.com/v2ray/rawlist/text
+  - https://raw.githubusercontent.com/roosterkid/openproxylist/refs/heads/main/V2RAY_RAW.txt
+  - https://raw.githubusercontent.com/roosterkid/openproxylist/refs/heads/main/HTTPS_RAW.txt
+  - https://raw.githubusercontent.com/roosterkid/openproxylist/refs/heads/main/SOCKS4_RAW.txt
+  - https://raw.githubusercontent.com/roosterkid/openproxylist/refs/heads/main/SOCKS5_RAW.txt
 
 subconverter_backends:
   - api.dler.io
