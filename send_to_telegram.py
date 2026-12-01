@@ -17,6 +17,10 @@ import requests
 
 from loguru import logger
 
+# 只保留运行开始后的第一条 Telegram 通知（main.py 的汇总消息）。
+# 把 TELEGRAM_ONLY_FIRST 设为 0 可恢复后续推送。
+TELEGRAM_ONLY_FIRST = os.getenv('TELEGRAM_ONLY_FIRST', '1').strip().lower() not in ('0', 'false', 'no', 'off')
+
 def send_file_to_telegram(file_path, caption=""):
 
     """
@@ -30,6 +34,12 @@ def send_file_to_telegram(file_path, caption=""):
         caption: 文件说明
 
     """
+
+    if TELEGRAM_ONLY_FIRST:
+
+        logger.info(f'[skip] only-first: Telegram file skipped: {os.path.basename(file_path)}')
+
+        return False
 
     bot_token = os.getenv('TELEGRAM_BOT_TOKEN')
 
@@ -136,6 +146,12 @@ def send_subscription_to_telegram(nodes_file, report_file=None):
         report_file: 质量报告文件路径（可选）
 
     """
+
+    if TELEGRAM_ONLY_FIRST:
+
+        logger.info('[skip] only-first: 跳过 Telegram 订阅推送（节点文件照常生成）')
+
+        return False
 
     logger.info('='*60)
 
