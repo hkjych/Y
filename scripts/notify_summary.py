@@ -130,6 +130,18 @@ def send_message(text):
             if resp.status_code == 200 and resp.json().get('ok'):
                 print(f'✅ 汇总通知已发送（{len(text)} 字符）')
                 return True
+            # HTML 解析失败时降级为纯文本，保证通知至少发得出去
+            if resp.status_code == 400 and 'parse' in resp.text.lower():
+                print('⚠️ HTML 解析被拒，降级为纯文本重发')
+                payload = {
+                    'chat_id': chat_id,
+                    'text': re.sub(r'<[^>]+>', '', text),
+                    'disable_web_page_preview': True,
+                }
+                resp = requests.post(api, json=payload, timeout=15)
+                if resp.status_code == 200 and resp.json().get('ok'):
+                    print('✅ 汇总通知已发送（纯文本降级）')
+                    return True
             print(f'⚠️ 第 {attempt} 次发送失败: {resp.status_code} {resp.text[:200]}')
         except Exception as exc:
             print(f'⚠️ 第 {attempt} 次发送异常: {exc}')
