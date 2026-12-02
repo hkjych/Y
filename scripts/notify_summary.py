@@ -167,4 +167,8 @@ if __name__ == '__main__':
     print(message)
     if '--dry-run' in sys.argv:
         sys.exit(0)
-    sys.exit(0 if send_message(message) else 1)
+    # 通知是旁路：bot 被踢、chat_id 失效、网络不通等一律只记警告，
+    # 不改变 job 结果，抓取 / 提交推送 / 通知下游仓库照常收尾。
+    if not send_message(message):
+        print('::warning::汇总通知发送失败，已忽略（不影响抓取结果）')
+    sys.exit(0)
