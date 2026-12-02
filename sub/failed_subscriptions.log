@@ -333,3 +333,23 @@ http://%3D@static-abcde12345.cdn.trufflelab2026.com:40000/#%F0%9F%87%AD%F0%9F%87
 === 2026-12-01 23:54:09 - 失效订阅 (2 个) ===
 http://app.sublink.works/x/OQfwHrK	request_failed
 https://app.sublink.works/x/EjzKMru	request_failed
+
+=== 2026-12-02 15:38:30 - 失效订阅 (18 个) ===
+https://hermit.ytoo.online/hermitOuO/9e3abc94278026a5f30d6e1da8bff367	http_502
+https://feed.itsfoss.com/link/24361/17546789/puter-builder	http_403
+https://xiaokun.zmxoo.xyz/subapi?token=free_Q6q7Qj7d7IhABPr&amp;placeholder=shabiHUAWEICEO	http_403
+https://jikun.zmxoo.xyz/subapi?token=free_K9mP2xL8vQ4wR7nJ&amp;placeholder=shabiHUAWEIcar	http_403
+https://b.wazhua.org/web?token=6e603549b1b2d377057a920fbe940dd5	http_403
+https://link123.52pokemon66.cc/api/v1/client/subscribe?token=a24b44e8c66643c5b823069ec8f10911	http_403
+https://tgscope.io/	http_403
+https://hkowkdix.shop/fa/affiliates/?bt	http_403
+https://jkun.1qqdg.cn/api/v1/client/subscribe?token=d90dfd537772fd3ecf724ad4f6f5ae26	http_403
+https://jkun.1qqdg.cn/api/v1/client/subscribe?token=d7ce4ba6c6fa2bdce1a3b5317a3588be	http_403
+https://freeuser1:freeuser1@nl205.freeconnect.link:9251?sni=nl205.freeconnect.link#%F0%9F%9A%A663@oneclickvpnkeys	http_400
+https://freeuser1:freeuser1@nl203.freeconnect.link:9251?sni=nl203.freeconnect.link#%F0%9F%9A%A662@oneclickvpnkeys	http_400
+https://freeuser1:freeuser1@br3-tr.freeconnect.link:9251?sni=br3-tr.freeconnect.link#%F0%9F%9A%A6100@oneclickvpnkeys	http_400
+https://github.com/bugfloyd/dnstt-deploy/blob/main/README-fa.md	http_429
+https://www.instagram.com/reel/DUIRc4aCkEz/?igsh=NTc4MTIwNjQ2YQ==	http_429
+https://javagames.cc/play/2213	http_526
+https://mojie.app/api/v1/client/subscribe?token=6dbf0b92279e3ca9448b883496d8870f	request_failed
+https://www.toyota.com.cn/mediacenter/show.php?newsid=5261	request_failed
