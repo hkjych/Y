@@ -295,6 +295,9 @@ jobs:
     - name: 汇总通知（Telegram）
       # 整轮跑完（含提交推送）才发一条，耗时按整个 job 计算
       if: always()
+      # 通知发不出去（bot 被踢 / chat_id 失效 / 网络不通）不算失败，
+      # 只要抓取与推送完成，这轮就算完成。
+      continue-on-error: true
       env:
         TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
