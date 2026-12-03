@@ -652,3 +652,20 @@ https://src.yohuo.eu.org/1786880286652-54a7ff015681174b.yaml	download_failed
 https://h.huangshang.hidns.co/x/47IplpV	request_failed
 https://t.555555666.xyz/x/nyGP3I7	request_failed
 https://yy.77777.bond/x/sSEpDhL	request_failed
+
+=== 2026-12-04 07:45:58 - 失效订阅 (15 个) ===
+https://raw.githubusercontent.com/ebrasha/free-v2ray-public-list/refs/heads/main/V2Ray-Config-By-EbraSha-All-Type.txt	http_404
+https://github.com/mermeroo/V2RAY-FREE/raw/main/Base64/Sub5_base64.txt	http_404
+https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/ssr	http_404
+https://raw.githubusercontent.com/Epodonios/bulk-xray-v2ray-vless-vmess-...-configs/main/sub/Indonesia/config.txt	http_404
+https://raw.githubusercontent.com/soroushmirzaei/telegram-configs-collector/main/channels/protocols/trojan	http_404
+https://raw.githubusercontent.com/0i0/deepme-crawler/main/crawled.repos/Z.txt	http_404
+https://raw.githubusercontent.com/rxsweet/CM_Vmess/refs/heads/main/test.txt	http_404
+https://raw.githubusercontent.com/dimzon/scaling-sniffle/main/by-country/GB.txt	http_404
+https://raw.githubusercontent.com/hkaa0/permalink/main/proxy/V2ray	http_404
+https://raw.githubusercontent.com/cxr9912/cxr2022/refs/heads/main/18cj.json	http_404
+https://raw.githubusercontent.com/snakem982/proxypool/main/source/v2ray.txt	http_404
+https://raw.githubusercontent.com/gfpcom/free-proxy-list/main/list/socks5h.txt	http_404
+https://free-ss.site	http_401
+https://raw.githubusercontent.com/budamu/clashconfig/main/v2ray2.txt	http_404
+https://fanqiang.network/free-v2ray	http_403
