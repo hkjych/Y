@@ -604,3 +604,36 @@ https://jkun.1qqdg.cn/api/v1/client/subscribe?token=2ced38fcdb7193a4ff6936c94c32
 
 === 2026-12-03 10:15:16 - 失效订阅 (1 个) ===
 https://ooooooo.vvvv.ee/O	request_failed
+
+=== 2026-12-03 22:41:05 - 失效订阅 (31 个) ===
+https://lovehk.xyz/s/7885931dc38656cfef5bb9c66f30b819	http_403
+https://nodebuf.com/node-sub/54121f7c8d0cfeffa8484b7a8b1e04d77b19ab288a9e42bfbbdba3b69aeaba8d/mihomo	http_429
+https://nodebuf.com/node-sub/23931a99434169e73c61abd6e08ece4470f9022906be3eef52effd1926f1c270/v2ray	http_429
+https://nodebuf.com/node-sub/54121f7c8d0cfeffa8484b7a8b1e04d77b19ab288a9e42bfbbdba3b69aeaba8d/v2ray	http_429
+https://nodebuf.com/node-sub/23931a99434169e73c61abd6e08ece4470f9022906be3eef52effd1926f1c270/mihomo	http_410
+https://testuser1:e4b72b531a2d10900519@162.243.146.243/?sni=a2f392f3.acsnet.co#%F0%9F%87%BA%F0%9F%87%B8%20%E7%BE%8E%E5%9B%BD%2013DigitalOcean%20LLC%20%E4%BB%A3%E7%90%86%E6%9C%8D%E5%8A%A1%E5%99%A8VPNproxymaster%E2%88%9A	request_failed
+https://subsub.surge.sh/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgo4sharing%2Fsub%2Fmain%2Fworker.yaml	http_403
+https://xn--wtq35pfyd55o.co/#/register?code=eqQ02y8y	request_failed
+https://raw.githubusercontent.com/soroushmirzaei/telegram-configs-collector/main/channels/protocols/tuic	http_404
+https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/ssr.txt	http_404
+https://raw.githubusercontent.com/ssrsub/ssr/master/ssrsub	http_404
+https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/Splitted-By-Protocol/vless.txt	http_404
+https://raw.githubusercontent.com/ggborr/FREEE-VPN/refs/heads/main/5V2	http_404
+https://raw.githubusercontent.com/yebekhe/TelegramV2rayCollector/main/sub/normal/reality	http_404
+https://www.freefq.com/free-ss/	http_429
+https://raw.githubusercontent.com/lcx12901/v2ray-/master/sspool.herokuapp.com/yzcloud2.yaml	http_404
+https://raw.githubusercontent.com/MrMohebi/xray-proxy-grabber-telegram/master/collected-proxies/row-url/actives.txt	http_404
+https://raw.githubusercontent.com/dimzon/scaling-sniffle/main/by-country/NL.txt	http_404
+https://raw.githubusercontent.com/gfpcom/free-proxy-list/main/list/ss.txt	http_404
+https://raw.githubusercontent.com/mahdibland/V2RayAggregator/main/sub/list/66.txt	http_404
+https://raw.githubusercontent.com/aiboboxx/clashfree/main/clash.yml	http_404
+https://raw.githubusercontent.com/hkaa0/permalink/main/proxy/clash	http_404
+https://classicgamezone.com/	request_failed
+https://github.com/Alvin9999/new-pac/wiki/v2ray%E5%85%8D%E8%B4%B9%E8%B4%A6%E5%8F%B7	http_404
+https://raw.githubusercontent.com/sakazxc1400-creator/free-vpn-sub/main/output/sub-full.txt	http_404
+https://raw.githubusercontent.com/lisylva-lee/v2dyku/main/ssr	http_404
+https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray	http_404
+https://www.freefq.com/free-ssr	http_429
+https://www.freefq.com/v2ray/	http_429
+https://sub.danhu.dpdns.org/paste/26HappyMAF-TG@FProxies/clash	http_404
+http://47.94.205.252:8080/V2Cloud/getVmess	request_failed
