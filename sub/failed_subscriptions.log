@@ -637,3 +637,18 @@ https://www.freefq.com/free-ssr	http_429
 https://www.freefq.com/v2ray/	http_429
 https://sub.danhu.dpdns.org/paste/26HappyMAF-TG@FProxies/clash	http_404
 http://47.94.205.252:8080/V2Cloud/getVmess	request_failed
+
+=== 2026-12-04 03:14:42 - 失效订阅 (7 个) ===
+https://www.lvchaapp.site/?ch=105051	http_403
+https://nodebuf.com/node-sub/9d5d868d3238e3eecbc2ae6c7e8afea7b9141238f9210c2b556f1b16d59de617/mihomo	http_429
+https://nodebuf.com/node-sub/54121f7c8d0cfeffa8484b7a8b1e04d77b19ab288a9e42bfbbdba3b69aeaba8d/singbox	request_failed
+https://pastebin.pl/view/raw/9e906b55	request_failed
+https://www.flixflop.com	request_failed
+https://t6.dddc.de5.net/x/uF3YHgE	request_failed
+https://lovehk.xyz/	request_failed
+
+=== 2026-12-04 03:15:11 - 失效订阅 (4 个) ===
+https://src.yohuo.eu.org/1786880286652-54a7ff015681174b.yaml	download_failed
+https://h.huangshang.hidns.co/x/47IplpV	request_failed
+https://t.555555666.xyz/x/nyGP3I7	request_failed
+https://yy.77777.bond/x/sSEpDhL	request_failed
