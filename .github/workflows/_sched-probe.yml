@@ -1,0 +1,11 @@
+name: SCHED-PROBE (temporary diagnostic)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "probe ok $(date -u +%FT%TZ)"
