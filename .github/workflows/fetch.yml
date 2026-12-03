@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
   schedule:
-    - cron: '0 */2 * * *'    # 每 2 小时;北京时间每两小时的整点(UTC 每偶数点)
+    - cron: '25 */4 * * *'    # 每 4 小时的第 25 分;UTC 与北京时间同一分钟(北京 01:25/05:25/09:25/13:25/17:25/21:25)
   # watch:
   #   types: started
   # - cron: '0 3,12 * * *'
