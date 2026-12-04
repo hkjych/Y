@@ -669,3 +669,24 @@ https://raw.githubusercontent.com/gfpcom/free-proxy-list/main/list/socks5h.txt	h
 https://free-ss.site	http_401
 https://raw.githubusercontent.com/budamu/clashconfig/main/v2ray2.txt	http_404
 https://fanqiang.network/free-v2ray	http_403
+
+=== 2026-12-04 12:37:41 - 失效订阅 (19 个) ===
+https://nitter.cf/magicsilicon/status/2123095994770272562	http_429
+http://tvbox	request_failed
+http://tvbox.%E7%8E%8B%E4%BA%8C%E5%B0%8F%E6%94%BE%E7%89%9B%E5%A8%83.top/	request_failed
+https://www.nitter.cf/magicsilicon/status/2123095994770272562	http_429
+https://xiaokun.zmxoo.xyz/subapi?token=free_9BThfpJA2CPqiXq&amp;placeholder=WeChat:chenxing1704	http_403
+https://xiaokun.zmxoo.xyz/subapi?token=free_9BThfpJA2CPqiXq&amp;placeholder=WeChatchenxing1704	http_403
+https://jikun.zmxoo.xyz/subapi?token=free_x9K2mP7qR4vN8wL&amp;placeholder=WeChatchenxing1704	http_403
+https://jikun.zmxoo.xyz/subapi?token=free_x9K2mP7qR4vN8wL&amp;placeholder=WeChat:chenxing1704	http_403
+https://apps.apple.com/us/app/amneziavpn/id1600529900	request_failed
+https://raw.githubusercontent.com/yebekhe/TelegramV2rayCollector/main/sub/normal/hysteria2	http_404
+https://raw.githubusercontent.com/Epodonios/v2ray-configs/main/Splitted-By-Protocol/trojan.txt	http_404
+https://raw.githubusercontent.com/dhalima3/Autoscribe/main/data/shadow.txt	http_404
+https://raw.githubusercontent.com/soroushmirzaei/telegram-configs-collector/main/protocols/juicity	http_404
+https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/nodefree.txt	http_404
+https://raw.githubusercontent.com/cxr9912/cxr2022/main/vmess.yaml	http_404
+https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Splitted-By-Protocol/hysteria2.txt	http_404
+https://raw.githubusercontent.com/dimzon/scaling-sniffle/main/any/443.txt	http_404
+https://raw.githubusercontent.com/rxsweet/proxies/main/sub/rx.yaml	http_404
+https://raw.githubusercontent.com/jth445600/hello-world/main/102.txt	http_404
