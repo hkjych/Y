@@ -662,3 +662,8 @@ https://raw.githubusercontent.com/barry-far/V2ray-Configs/main/Splitted-By-Proto
 https://raw.githubusercontent.com/dimzon/scaling-sniffle/main/any/443.txt
 https://raw.githubusercontent.com/rxsweet/proxies/main/sub/rx.yaml
 https://raw.githubusercontent.com/jth445600/hello-world/main/102.txt
+https://nodebuf.com/node-sub/76cc76f7b0606598e3cd28d9bfa7e803dff95dbc553d99ae5b27d1f352e2aa9d/singbox
+http://8.220.90.125:443/#%F0%9F%87%A9%F0%9F%87%AADE_39%7C1.1MB%2Fs%20
+http://3.76.103.60:443/#%F0%9F%87%A9%F0%9F%87%AADE_8%7C1.3MB%2Fs
+https://apps.apple.com/us/app/npv-tunnel/id1629465476
+https://www.gitlabip.xyz/Alvin9999/PAC/refs/heads/master/backup/img/1/2/ipp/quick/1/config.yaml
